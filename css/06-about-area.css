@@ -1,0 +1,169 @@
+/* ============================================================
+   06-ABOUT-AREA.CSS — Sección "Quiénes somos" del área
+   ============================================================ */
+
+.about-area {
+  background: var(--clr-bg-surface);
+  transition: background var(--transition-theme);
+}
+
+.about-area__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(var(--sp-10), 6vw, var(--sp-20));
+  align-items: center;
+}
+
+/* ── TEXTO ── */
+.about-area__content {}
+
+.about-area__intro {
+  font-size: var(--fs-md);
+  line-height: 1.8;
+  color: var(--clr-text-secondary);
+  margin-bottom: var(--sp-8);
+}
+
+/* ── PILARES ── */
+.about-area__pillars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.pillar-card {
+  display: flex;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-bg-glass-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+}
+.pillar-card:hover {
+  border-color: rgba(0,200,255,0.3);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-card);
+}
+
+.pillar-card__icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pillar-card__body {}
+
+.pillar-card__title {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--clr-text-primary);
+  margin-bottom: var(--sp-1);
+  font-family: var(--font-display);
+}
+
+.pillar-card__text {
+  font-size: var(--fs-sm);
+  color: var(--clr-text-secondary);
+  line-height: 1.6;
+}
+
+/* ── VISUAL ── */
+.about-area__visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.team-placeholder {
+  aspect-ratio: 4/3;
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-bg-glass-border);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-8);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0,200,255,0.06) 0%, transparent 60%);
+}
+
+.team-placeholder__avatars {
+  display: flex;
+  gap: -8px;
+}
+
+.team-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  border: 2px solid var(--clr-bg-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: white;
+  margin-left: -10px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+.team-avatar:first-child { margin-left: 0; }
+.team-avatar:nth-child(2) { background: var(--grad-innovation); }
+.team-avatar:nth-child(3) { background: var(--grad-gold); }
+.team-avatar:nth-child(4) { background: linear-gradient(135deg, #6366F1, #8B5CF6); }
+.team-avatar:hover { transform: translateY(-4px) scale(1.05); z-index: 2; }
+
+.team-placeholder__text {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.team-placeholder__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--clr-text-primary);
+  margin-bottom: var(--sp-1);
+}
+.team-placeholder__sub {
+  font-size: var(--fs-sm);
+  color: var(--clr-text-secondary);
+}
+
+/* Nota reemplazable */
+.about-area__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: rgba(0,200,255,0.05);
+  border: 1px solid rgba(0,200,255,0.15);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-xs);
+  color: var(--clr-text-secondary);
+  font-family: var(--font-mono);
+}
+.about-area__note-icon { flex-shrink: 0; color: var(--clr-innovation); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1023px) {
+  .about-area__grid {
+    grid-template-columns: 1fr;
+  }
+  .about-area__visual { order: -1; }
+  .team-placeholder { max-width: 480px; margin-inline: auto; }
+}

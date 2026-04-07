@@ -1,0 +1,114 @@
+/* ============================================================
+   01-RESET.CSS — Reset moderno 2026 + normalize
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--clr-text-primary);
+  background-color: var(--clr-bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--transition-theme),
+    color var(--transition-theme);
+  overflow-x: hidden;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--clr-text-primary);
+  transition: color var(--transition-theme);
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button) {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:where(ul, ol) { list-style: none; }
+
+:where(fieldset) { border: none; }
+
+/* Foco visible accesible */
+:focus-visible {
+  outline: 2px solid var(--clr-innovation);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip link accesibilidad */
+.skip-link {
+  position: fixed;
+  top: var(--sp-4);
+  left: var(--sp-4);
+  z-index: calc(var(--z-toast) + 10);
+  padding: var(--sp-3) var(--sp-6);
+  background: var(--clr-innovation);
+  color: var(--clr-bg-base);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+  transition: transform var(--transition-base);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-bg-surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--clr-saasa-blue);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--clr-innovation); }
+
+/* Selection */
+::selection {
+  background: rgba(0, 200, 255, 0.25);
+  color: var(--clr-text-primary);
+}
+
+/* No scroll cuando modal abierto */
+body.modal-open { overflow: hidden; }
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
